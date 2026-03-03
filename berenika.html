@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kadeřnictví Berenika – Nový Bydžov</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold:    #c9a84c;
+      --gold-l:  #e8cc7a;
+      --gold-d:  #9a7828;
+      --black:   #080600;
+      --dark:    #100e00;
+      --card:    #161200;
+      --text:    #e8ddb0;
+      --muted:   #7a6a38;
+      --border:  rgba(201,168,76,0.15);
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--black); color: var(--text); overflow-x: hidden; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 3rem;
+      background: rgba(8,6,0,0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(201,168,76,0.12);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: var(--gold);
+      letter-spacing: 0.02em;
+    }
+    .nav-logo span { color: var(--gold); font-style: italic; }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      text-decoration: none; color: var(--text);
+      font-size: 0.88rem; font-weight: 500; letter-spacing: 0.05em;
+      text-transform: uppercase; transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-btn {
+      background: var(--gold); color: #fff; border: none;
+      padding: 0.6rem 1.5rem; border-radius: 50px;
+      font-family: 'DM Sans', sans-serif; font-size: 0.85rem;
+      font-weight: 500; cursor: pointer; transition: all 0.2s;
+      letter-spacing: 0.03em;
+    }
+    .nav-btn:hover { background: #9a7828; transform: translateY(-1px); box-shadow: 0 4px 16px rgba(201,168,76,0.35); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding: 6rem 3rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse at 70% 50%, rgba(201,168,76,0.12) 0%, transparent 60%),
+        radial-gradient(ellipse at 20% 80%, rgba(201,168,76,0.08) 0%, transparent 50%),
+        var(--black);
+    }
+    .hero-shapes {
+      position: absolute; inset: 0; pointer-events: none;
+    }
+    .hero-shapes::before {
+      content: '';
+      position: absolute; right: -80px; top: 10%;
+      width: 520px; height: 520px; border-radius: 50%;
+      background: linear-gradient(135deg, rgba(201,168,76,0.15), rgba(232,200,120,0.08));
+      animation: float 8s ease-in-out infinite;
+    }
+    .hero-shapes::after {
+      content: '';
+      position: absolute; right: 80px; top: 25%;
+      width: 340px; height: 340px; border-radius: 50%;
+      background: linear-gradient(135deg, rgba(201,168,76,0.1), rgba(201,168,76,0.08));
+      animation: float 6s ease-in-out infinite reverse;
+    }
+    @keyframes float {
+      0%,100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-20px) rotate(3deg); }
+    }
+    .hero-content {
+      position: relative; z-index: 1;
+      max-width: 600px;
+    }
+    .hero-tag {
+      display: inline-block;
+      background: rgba(201,168,76,0.1);
+      color: var(--gold);
+      font-size: 0.75rem; font-weight: 500;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      padding: 0.4rem 1rem; border-radius: 50px;
+      margin-bottom: 1.5rem;
+      border: 1px solid rgba(201,168,76,0.2);
+      animation: fadeUp 0.6s ease both;
+    }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      line-height: 1.1;
+      color: var(--card);
+      margin-bottom: 1.2rem;
+      animation: fadeUp 0.6s 0.1s ease both;
+    }
+    .hero-title em { color: var(--gold); font-style: italic; }
+    .hero-sub {
+      font-size: 1.05rem; color: var(--muted); line-height: 1.7;
+      margin-bottom: 2.5rem;
+      animation: fadeUp 0.6s 0.2s ease both;
+    }
+    .hero-actions {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      animation: fadeUp 0.6s 0.3s ease both;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold), #9a7828);
+      color: #fff; border: none; padding: 0.9rem 2rem;
+      border-radius: 50px; font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem; font-weight: 500; cursor: pointer;
+      transition: all 0.2s; text-decoration: none; display: inline-block;
+      box-shadow: 0 4px 20px rgba(201,168,76,0.3);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(201,168,76,0.4); }
+    .btn-secondary {
+      background: transparent; color: var(--text);
+      border: 1.5px solid rgba(60,40,50,0.2);
+      padding: 0.9rem 2rem; border-radius: 50px;
+      font-family: 'DM Sans', sans-serif; font-size: 0.95rem;
+      font-weight: 500; cursor: pointer; transition: all 0.2s;
+      text-decoration: none; display: inline-block;
+    }
+    .btn-secondary:hover { border-color: var(--gold); color: var(--gold); }
+    .hero-stats {
+      display: flex; gap: 3rem; margin-top: 3.5rem;
+      animation: fadeUp 0.6s 0.4s ease both;
+    }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem; color: var(--gold); font-weight: 700;
+    }
+    .stat-label { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-top: 0.2rem; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── SECTIONS COMMON ── */
+    section { padding: 6rem 3rem; }
+    .section-tag {
+      font-size: 0.72rem; font-weight: 500; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--gold);
+      margin-bottom: 0.8rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      color: var(--card); margin-bottom: 1rem; line-height: 1.2;
+    }
+    .section-title em { color: var(--gold); font-style: italic; }
+    .section-sub { color: var(--muted); font-size: 1rem; line-height: 1.7; max-width: 520px; }
+    .section-header { margin-bottom: 3.5rem; }
+
+    /* ── GENDER / CAT TABS ── */
+    .gender-btn {
+      padding: 0.7rem 1.8rem; border-radius: 50px; border: 2px solid rgba(201,168,76,0.25);
+      background: transparent; color: var(--muted); font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem; font-weight: 500; cursor: pointer; transition: all 0.2s;
+    }
+    .gender-btn:hover { border-color: var(--gold); color: var(--gold); }
+    .gender-btn.active { background: var(--gold); border-color: var(--gold); color: #fff; box-shadow: 0 4px 16px rgba(201,168,76,0.3); }
+    .cat-btn {
+      padding: 0.5rem 1.2rem; border-radius: 50px;
+      border: 1.5px solid rgba(60,40,50,0.15);
+      background: transparent; color: var(--muted); font-family: 'DM Sans', sans-serif;
+      font-size: 0.82rem; font-weight: 500; cursor: pointer; transition: all 0.2s;
+    }
+    .cat-btn:hover { border-color: var(--gold); color: var(--gold); }
+    .cat-btn.active { background: rgba(201,168,76,0.1); border-color: var(--gold); color: var(--gold); }
+
+    /* ── SERVICES ── */
+    #sluzby { background: var(--card); }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+      max-width: 1100px; margin: 0 auto;
+    }
+    .service-card {
+      background: var(--black);
+      border-radius: 20px;
+      padding: 2rem;
+      transition: all 0.3s;
+      border: 1px solid rgba(201,168,76,0.08);
+      position: relative; overflow: hidden;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--gold));
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.3s;
+    }
+    .service-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(201,168,76,0.12); }
+    .service-card:hover::before { transform: scaleX(1); }
+    .service-icon { font-size: 2rem; margin-bottom: 1rem; }
+    .service-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem; color: var(--card); margin-bottom: 0.5rem;
+    }
+    .service-desc { font-size: 0.88rem; color: var(--muted); line-height: 1.6; margin-bottom: 1.2rem; }
+    .service-price {
+      font-size: 1.1rem; font-weight: 600; color: var(--gold);
+    }
+    .service-price span { font-size: 0.78rem; font-weight: 400; color: var(--muted); }
+
+    /* ── CENÍK ── */
+    #cenik { background: var(--black); }
+    .cenik-wrap { max-width: 800px; margin: 0 auto; }
+    .cenik-category { margin-bottom: 2.5rem; }
+    .cenik-cat-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem; color: var(--card);
+      margin-bottom: 1rem; padding-bottom: 0.6rem;
+      border-bottom: 2px solid rgba(201,168,76,0.2);
+      display: flex; align-items: center; gap: 0.6rem;
+    }
+    .cenik-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid rgba(60,40,50,0.06);
+      transition: background 0.15s;
+    }
+    .cenik-row:hover { background: rgba(201,168,76,0.03); padding-left: 0.5rem; border-radius: 8px; }
+    .cenik-item-name { font-size: 0.92rem; color: var(--text); }
+    .cenik-item-price { font-size: 0.92rem; font-weight: 600; color: var(--gold); white-space: nowrap; }
+
+    /* ── GALERIE ── */
+    #galerie { background: var(--card); }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(2, 220px);
+      gap: 1rem;
+      max-width: 1100px; margin: 0 auto;
+    }
+    .gallery-item {
+      border-radius: 16px; overflow: hidden;
+      position: relative; cursor: pointer;
+    }
+    .gallery-item:first-child { grid-row: span 2; }
+    .gallery-placeholder {
+      width: 100%; height: 100%;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 0.6rem;
+      font-size: 0.8rem; color: var(--muted);
+      letter-spacing: 0.1em; text-transform: uppercase;
+      transition: all 0.3s;
+    }
+    .gallery-item:nth-child(1) .gallery-placeholder { background: linear-gradient(135deg, #1e1800, #2e2400); }
+    .gallery-item:nth-child(2) .gallery-placeholder { background: linear-gradient(135deg, #181400, #241e00); }
+    .gallery-item:nth-child(3) .gallery-placeholder { background: linear-gradient(135deg, #141000, #201a00); }
+    .gallery-item:nth-child(4) .gallery-placeholder { background: linear-gradient(135deg, #1c1600, #281e00); }
+    .gallery-item:nth-child(5) .gallery-placeholder { background: linear-gradient(135deg, #161200, #221c00); }
+    .gallery-placeholder span { font-size: 2rem; }
+    .gallery-item:hover .gallery-placeholder { filter: brightness(0.92); }
+    .gallery-overlay {
+      position: absolute; inset: 0;
+      background: rgba(201,168,76,0);
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.3s;
+      color: #fff; font-size: 0.85rem; letter-spacing: 0.1em;
+      text-transform: uppercase; opacity: 0;
+    }
+    .gallery-item:hover .gallery-overlay { background: rgba(201,168,76,0.3); opacity: 1; }
+
+    /* ── REZERVACE ── */
+    #rezervace {
+      background: linear-gradient(135deg, #0a0800 0%, #141000 100%);
+      color: #fff;
+    }
+    #rezervace .section-tag { color: var(--gold-l); }
+    #rezervace .section-title { color: #fff; }
+    #rezervace .section-sub { color: rgba(255,255,255,0.5); }
+    .rezervace-wrap {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 5rem; align-items: start;
+      max-width: 1000px; margin: 0 auto;
+    }
+    .form-group { margin-bottom: 1.2rem; }
+    .form-label {
+      display: block; font-size: 0.78rem; font-weight: 500;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: rgba(255,255,255,0.5); margin-bottom: 0.5rem;
+    }
+    .form-input, .form-select, .form-textarea {
+      width: 100%; background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 10px; padding: 0.8rem 1rem;
+      color: #fff; font-family: 'DM Sans', sans-serif; font-size: 0.92rem;
+      outline: none; transition: border-color 0.2s;
+    }
+    .form-input::placeholder, .form-textarea::placeholder { color: rgba(255,255,255,0.25); }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: var(--gold);
+    }
+    .form-select option { background: #141000; color: #fff; }
+    .form-textarea { resize: none; height: 100px; }
+    .form-submit {
+      width: 100%;
+      background: linear-gradient(135deg, var(--gold), #9a7828);
+      color: #fff; border: none; padding: 1rem;
+      border-radius: 10px; font-family: 'DM Sans', sans-serif;
+      font-size: 1rem; font-weight: 500; cursor: pointer;
+      transition: all 0.2s; margin-top: 0.5rem;
+      box-shadow: 0 4px 20px rgba(201,168,76,0.3);
+    }
+    .form-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(201,168,76,0.5); }
+    .rezervace-info { padding-top: 1rem; }
+    .info-item {
+      display: flex; gap: 1rem; align-items: flex-start;
+      margin-bottom: 2rem;
+    }
+    .info-icon {
+      width: 44px; height: 44px; border-radius: 12px; flex-shrink: 0;
+      background: rgba(201,168,76,0.15);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+    }
+    .info-label { font-size: 0.75rem; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.2rem; }
+    .info-value { font-size: 0.95rem; color: rgba(255,255,255,0.85); line-height: 1.5; }
+
+    /* ── KONTAKT ── */
+    #kontakt { background: var(--black); }
+    .kontakt-wrap {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 4rem; max-width: 1000px; margin: 0 auto; align-items: start;
+    }
+    .kontakt-map {
+      background: linear-gradient(135deg, #e0d0d8, #d0c0c8);
+      border-radius: 20px; height: 320px;
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column; gap: 0.8rem;
+      color: var(--muted); font-size: 0.85rem;
+      letter-spacing: 0.1em; text-transform: uppercase;
+    }
+    .kontakt-details { display: flex; flex-direction: column; gap: 1.5rem; }
+    .kontakt-item {
+      display: flex; gap: 1rem; align-items: flex-start;
+    }
+    .kontakt-icon {
+      width: 44px; height: 44px; border-radius: 12px; flex-shrink: 0;
+      background: rgba(201,168,76,0.1);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+    }
+    .kontakt-label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.2rem; }
+    .kontakt-value { font-size: 0.95rem; color: var(--text); font-weight: 500; }
+    .otev-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem 1rem; margin-top: 0.4rem; }
+    .otev-den { font-size: 0.85rem; color: var(--muted); }
+    .otev-cas { font-size: 0.85rem; color: var(--text); font-weight: 500; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--card); color: rgba(255,255,255,0.4);
+      text-align: center; padding: 2rem 3rem;
+      font-size: 0.82rem;
+    }
+    footer span { color: var(--gold); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      section { padding: 4rem 1.5rem; }
+      #hero { padding: 5rem 1.5rem 3rem; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+      .gallery-item:first-child { grid-row: span 1; }
+      .rezervace-wrap, .kontakt-wrap { grid-template-columns: 1fr; gap: 2.5rem; }
+      .hero-stats { gap: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Berenika<span>✦</span></div>
+  <ul class="nav-links">
+    <li><a href="#sluzby">Služby</a></li>
+    <li><a href="#cenik">Ceník</a></li>
+    <li><a href="#galerie">Galerie</a></li>
+    <li><a href="#kontakt">Kontakt</a></li>
+  </ul>
+  <button class="nav-btn" onclick="document.getElementById('rezervace').scrollIntoView({behavior:'smooth'})">Rezervovat</button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-shapes"></div>
+  <div class="hero-content">
+    <div class="hero-tag">✦ Kadeřnictví v Novém Bydžově</div>
+    <h1 class="hero-title">Vaše vlasy,<br/><em>váš příběh</em></h1>
+    <p class="hero-sub">Profesionální péče o vlasy s důrazem na individualitu každého klienta. Moderní techniky, prémiové produkty a přátelská atmosféra.</p>
+    <div class="hero-actions">
+      <a href="#rezervace" class="btn-primary">Rezervovat termín</a>
+      <a href="#sluzby" class="btn-secondary">Naše služby</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">8+</div>
+        <div class="stat-label">let zkušeností</div>
+      </div>
+      <div>
+        <div class="stat-num">500+</div>
+        <div class="stat-label">spokojených klientek</div>
+      </div>
+      <div>
+        <div class="stat-num">★4.9</div>
+        <div class="stat-label">hodnocení</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLUŽBY -->
+<section id="sluzby">
+  <div style="max-width:1100px; margin:0 auto;">
+    <div class="section-header">
+      <div class="section-tag">✦ Co nabízíme</div>
+      <h2 class="section-title">Naše <em>služby</em></h2>
+      <p class="section-sub">Od klasického střihu po moderní barvení — postaráme se o vaše vlasy s láskou a odborností.</p>
+    </div>
+
+    <!-- Gender switcher -->
+    <div style="display:flex; gap:0.5rem; margin-bottom:2rem;">
+      <button class="gender-btn active" onclick="switchGender('damske', this)">👩 Dámské</button>
+      <button class="gender-btn" onclick="switchGender('panske', this)">👨 Pánské</button>
+    </div>
+
+    <!-- DÁMSKÉ -->
+    <div id="damske" class="gender-panel">
+      <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:2rem;">
+        <button class="cat-btn active" onclick="switchCat('damske', 'strihy', this)">✂️ Střihy</button>
+        <button class="cat-btn" onclick="switchCat('damske', 'barveni', this)">🎨 Barvení</button>
+        <button class="cat-btn" onclick="switchCat('damske', 'pece', this)">💆 Péče</button>
+        <button class="cat-btn" onclick="switchCat('damske', 'svatebni', this)">👰 Svatební</button>
+      </div>
+      <div id="damske-strihy" class="cat-panel">
+        <div class="services-grid">
+          <div class="service-card"><div class="service-icon">✂️</div><div class="service-name">Dámský střih</div><div class="service-desc">Střih včetně mytí a foukání, přizpůsobený tvaru obličeje.</div><div class="service-price">od 350 Kč</div></div>
+          <div class="service-card"><div class="service-icon">💇</div><div class="service-name">Střih + foukaná</div><div class="service-desc">Kompletní střih s profesionálním foukáním a stylizací.</div><div class="service-price">od 450 Kč</div></div>
+          <div class="service-card"><div class="service-icon">✨</div><div class="service-name">Ofina</div><div class="service-desc">Rychlá úprava ofiny bez čekání.</div><div class="service-price">od 80 Kč</div></div>
+        </div>
+      </div>
+      <div id="damske-barveni" class="cat-panel" style="display:none;">
+        <div class="services-grid">
+          <div class="service-card"><div class="service-icon">🎨</div><div class="service-name">Jednobarvení</div><div class="service-desc">Plné přebarvení prémiovými barvami L'Oréal Professionnel.</div><div class="service-price">od 800 Kč</div></div>
+          <div class="service-card"><div class="service-icon">🌊</div><div class="service-name">Balayage</div><div class="service-desc">Přirozené přechody barev pro efekt osluněných vlasů.</div><div class="service-price">od 1 400 Kč</div></div>
+          <div class="service-card"><div class="service-icon">🌈</div><div class="service-name">Ombre / Melír</div><div class="service-desc">Moderní techniky pro výrazný i jemný kontrast.</div><div class="service-price">od 1 200 Kč</div></div>
+        </div>
+      </div>
+      <div id="damske-pece" class="cat-panel" style="display:none;">
+        <div class="services-grid">
+          <div class="service-card"><div class="service-icon">💆</div><div class="service-name">Keratin</div><div class="service-desc">Keratinové vyhlazení a výživa pro zdravé a lesklé vlasy.</div><div class="service-price">od 1 200 Kč</div></div>
+          <div class="service-card"><div class="service-icon">💧</div><div class="service-name">Hydratační maska</div><div class="service-desc">Hloubková regenerace poškozených a suchých vlasů.</div><div class="service-price">od 200 Kč</div></div>
+          <div class="service-card"><div class="service-icon">✨</div><div class="service-name">Foukaná & styling</div><div class="service-desc">Profesionální foukaná bez střihu, společenský styling.</div><div class="service-price">od 250 Kč</div></div>
+        </div>
+      </div>
+      <div id="damske-svatebni" class="cat-panel" style="display:none;">
+        <div class="services-grid">
+          <div class="service-card"><div class="service-icon">👰</div><div class="service-name">Svatební účes</div><div class="service-desc">Finální účes pro nevěstu včetně zkoušky.</div><div class="service-price">od 1 500 Kč</div></div>
+          <div class="service-card"><div class="service-icon">💐</div><div class="service-name">Zkouška účesu</div><div class="service-desc">Přípravná zkouška pro dokonalý výsledek ve svatební den.</div><div class="service-price">od 800 Kč</div></div>
+          <div class="service-card"><div class="service-icon">👗</div><div class="service-name">Doprovod nevěsty</div><div class="service-desc">Účesy pro družičky a svatební doprovod.</div><div class="service-price">od 600 Kč</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PÁNSKÉ -->
+    <div id="panske" class="gender-panel" style="display:none;">
+      <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:2rem;">
+        <button class="cat-btn active" onclick="switchCat('panske', 'pstrihy', this)">✂️ Střihy</button>
+        <button class="cat-btn" onclick="switchCat('panske', 'ppece', this)">💆 Péče</button>
+      </div>
+      <div id="panske-pstrihy" class="cat-panel">
+        <div class="services-grid">
+          <div class="service-card"><div class="service-icon">✂️</div><div class="service-name">Pánský střih</div><div class="service-desc">Klasický nebo moderní střih dle přání klienta.</div><div class="service-price">od 250 Kč</div></div>
+          <div class="service-card"><div class="service-icon">👦</div><div class="service-name">Dětský střih</div><div class="service-desc">Střih pro kluky do 12 let v příjemné atmosféře.</div><div class="service-price">od 180 Kč</div></div>
+        </div>
+      </div>
+      <div id="panske-ppece" class="cat-panel" style="display:none;">
+        <div class="services-grid">
+          <div class="service-card"><div class="service-icon">💧</div><div class="service-name">Mytí + foukaná</div><div class="service-desc">Mytí vlasů s masáží hlavy a foukáním.</div><div class="service-price">od 150 Kč</div></div>
+          <div class="service-card"><div class="service-icon">✨</div><div class="service-name">Vlasová kúra</div><div class="service-desc">Ošetření vlasové pokožky a posílení vlasů.</div><div class="service-price">od 200 Kč</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CENÍK -->
+<section id="cenik">
+  <div style="max-width:1100px; margin:0 auto;">
+    <div class="section-header">
+      <div class="section-tag">✦ Transparentní ceny</div>
+      <h2 class="section-title">Kompletní <em>ceník</em></h2>
+      <p class="section-sub">Všechny ceny jsou orientační a mohou se lišit dle délky a hustoty vlasů.</p>
+    </div>
+    <div class="cenik-wrap">
+      <div class="cenik-category">
+        <div class="cenik-cat-title">✂️ Střihy</div>
+        <div class="cenik-row"><span class="cenik-item-name">Dámský střih (mytí + foukaná)</span><span class="cenik-item-price">350–550 Kč</span></div>
+        <div class="cenik-row"><span class="cenik-item-name">Dámský střih (bez mytí)</span><span class="cenik-item-price">250–400 Kč</span></div>
+        <div class="cenik-row"><span class="cenik-item-name">Pánský střih</span><span class="cenik-item-price">250–350 Kč</span></div>
+        <div class="cenik-row"><span class="cenik-item-name">Dětský střih (do 12 let)</span><span class="cenik-item-price">180–250 Kč</span></div>
+        <div class="cenik-row"><span class="cenik-item-name">Ofina</span><span class="cenik-item-price">80 Kč</span></div>
+      </div>
+      <div class="cenik-category">
+        <div class="cenik-cat-title">🎨 Barvení</div>
+        <div class="cenik-row"><span class="cenik-item-name">Jednobarvení (krátké vlasy)</span><span class="cenik-item-price">od 800 Kč</span></div>
+        <div class="cenik-row"><span class="cenik-item-name">Jednobarvení (dlouhé vlasy)</span><span class="cenik-item-price">od 1 200 Kč</span></div>
+        <div class="cenik-row"><span class="cenik-item-name">Melír / Balayage</span><span class="cenik-item-price">od 1 400 Kč</span></div>
+        <div class="cenik-row"><span class="cenik-item-name">Ombre / Sombré</span><span class="cenik-item-price">od 1 600 Kč</span></div>
+        <div class="cenik-row"><span class="cenik-item-name">Korekce barvy</span><span class="cenik-item-price">dle rozsahu</span></div>
+      </div>
+      <div class="cenik-category">
+        <div class="cenik-cat-title">💆 Péče & styling</div>
+        <div class="cenik-row"><span class="cenik-item-name">Mytí + foukaná</span><span class="cenik-item-price">200–350 Kč</span></div>
+        <div class="cenik-row"><span class="cenik-item-name">Keratinové ošetření</span><span class="cenik-item-price">od 1 200 Kč</span></div>
+        <div class="cenik-row"><span class="cenik-item-name">Hydratační maska</span><span class="cenik-item-price">200–350 Kč</span></div>
+        <div class="cenik-row"><span class="cenik-item-name">Společenský účes</span><span class="cenik-item-price">od 600 Kč</span></div>
+        <div class="cenik-row"><span class="cenik-item-name">Svatební účes (zkouška)</span><span class="cenik-item-price">od 800 Kč</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERIE -->
+<section id="galerie">
+  <div style="max-width:1100px; margin:0 auto;">
+    <div class="section-header">
+      <div class="section-tag">✦ Naše práce</div>
+      <h2 class="section-title">Galerie <em>proměn</em></h2>
+      <p class="section-sub">Ukázky našich prací — každý účes je originál ušitý na míru.</p>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item">
+        <div class="gallery-placeholder"><span>📷</span>Hlavní foto</div>
+        <div class="gallery-overlay">Zobrazit</div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-placeholder"><span>✂️</span>Střih</div>
+        <div class="gallery-overlay">Zobrazit</div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-placeholder"><span>🎨</span>Barvení</div>
+        <div class="gallery-overlay">Zobrazit</div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-placeholder"><span>💜</span>Balayage</div>
+        <div class="gallery-overlay">Zobrazit</div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-placeholder"><span>👰</span>Svatba</div>
+        <div class="gallery-overlay">Zobrazit</div>
+      </div>
+    </div>
+    <p style="text-align:center; margin-top:2rem; font-size:0.85rem; color:var(--muted);">
+      Více fotek najdete na našem <a href="#" style="color:var(--gold); text-decoration:none; font-weight:500;">Instagramu</a>
+    </p>
+  </div>
+</section>
+
+<!-- REZERVACE -->
+<section id="rezervace">
+  <div style="max-width:1100px; margin:0 auto;">
+    <div class="section-header">
+      <div class="section-tag">✦ Snadná rezervace</div>
+      <h2 class="section-title" style="color:#fff;">Rezervujte si <em>termín</em></h2>
+      <p class="section-sub">Vyplňte formulář a my vás do 24 hodin kontaktujeme pro potvrzení termínu.</p>
+    </div>
+    <div class="rezervace-wrap">
+      <div>
+        <div class="form-group">
+          <label class="form-label">Jméno a příjmení</label>
+          <input class="form-input" type="text" placeholder="Jana Nováková" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Telefon</label>
+          <input class="form-input" type="tel" placeholder="+420 123 456 789" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Služba</label>
+          <select class="form-select">
+            <option value="">Vyberte službu...</option>
+            <option>Dámský střih</option>
+            <option>Barvení</option>
+            <option>Melír / Balayage</option>
+            <option>Keratinové ošetření</option>
+            <option>Společenský účes</option>
+            <option>Svatební účes</option>
+            <option>Jiné</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Preferovaný termín</label>
+          <input class="form-input" type="date" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Poznámka</label>
+          <textarea class="form-textarea" placeholder="Upřesněte přání nebo zvláštní požadavky..."></textarea>
+        </div>
+        <button class="form-submit">Odeslat rezervaci ✦</button>
+      </div>
+      <div class="rezervace-info">
+        <div class="info-item">
+          <div class="info-icon">📍</div>
+          <div>
+            <div class="info-label">Adresa</div>
+            <div class="info-value">Nový Bydžov<br/>centrum města</div>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">📞</div>
+          <div>
+            <div class="info-label">Telefon</div>
+            <div class="info-value">+420 XXX XXX XXX</div>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">📅</div>
+          <div>
+            <div class="info-label">Otevírací doba</div>
+            <div class="info-value">
+              Po–Pá: 8:00–17:00<br/>
+              So: 8:00–12:00<br/>
+              Ne: zavřeno
+            </div>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">💬</div>
+          <div>
+            <div class="info-label">Rezervace také přes</div>
+            <div class="info-value">WhatsApp · Instagram<br/>nebo telefonicky</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KONTAKT -->
+<section id="kontakt">
+  <div style="max-width:1100px; margin:0 auto;">
+    <div class="section-header">
+      <div class="section-tag">✦ Najděte nás</div>
+      <h2 class="section-title">Kontakt & <em>provozní doba</em></h2>
+    </div>
+    <div class="kontakt-wrap">
+      <div class="kontakt-map">
+        <span style="font-size:2.5rem;">📍</span>
+        <span>Mapa — Nový Bydžov</span>
+        <span style="font-size:0.75rem; opacity:0.6;">Zde bude Google Maps</span>
+      </div>
+      <div class="kontakt-details">
+        <div class="kontakt-item">
+          <div class="kontakt-icon">📍</div>
+          <div>
+            <div class="kontakt-label">Adresa</div>
+            <div class="kontakt-value">Nový Bydžov, centrum</div>
+          </div>
+        </div>
+        <div class="kontakt-item">
+          <div class="kontakt-icon">📞</div>
+          <div>
+            <div class="kontakt-label">Telefon</div>
+            <div class="kontakt-value">+420 XXX XXX XXX</div>
+          </div>
+        </div>
+        <div class="kontakt-item">
+          <div class="kontakt-icon">📅</div>
+          <div>
+            <div class="kontakt-label">Otevírací doba</div>
+            <div class="otev-grid">
+              <span class="otev-den">Pondělí</span><span class="otev-cas">8:00–17:00</span>
+              <span class="otev-den">Úterý</span><span class="otev-cas">8:00–17:00</span>
+              <span class="otev-den">Středa</span><span class="otev-cas">8:00–17:00</span>
+              <span class="otev-den">Čtvrtek</span><span class="otev-cas">8:00–17:00</span>
+              <span class="otev-den">Pátek</span><span class="otev-cas">8:00–17:00</span>
+              <span class="otev-den">Sobota</span><span class="otev-cas">8:00–12:00</span>
+              <span class="otev-den">Neděle</span><span class="otev-cas" style="color:#c9a84c;">Zavřeno</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 Kadeřnictví <span>Berenika</span> · Nový Bydžov · Vytvořeno s <span>♥</span></p>
+</footer>
+
+</body>
+<script>
+  function switchGender(id, btn) {
+    document.querySelectorAll('.gender-panel').forEach(p => p.style.display = 'none');
+    document.querySelectorAll('.gender-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).style.display = 'block';
+    btn.classList.add('active');
+  }
+  function switchCat(gender, id, btn) {
+    const panel = document.getElementById(gender);
+    panel.querySelectorAll('.cat-panel').forEach(p => p.style.display = 'none');
+    panel.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(gender + '-' + id).style.display = 'block';
+    btn.classList.add('active');
+  }
+</script>
+</html>
